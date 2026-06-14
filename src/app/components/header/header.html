@@ -1,0 +1,22 @@
+<header class="shop-header sticky-top">
+  <div class="container-fluid header-content">
+    <a class="brand" routerLink="/home" aria-label="Ir para a home">FakeShop</a>
+
+    <form class="search" role="search">
+      <input type="search" placeholder="Buscar produtos" aria-label="Buscar produtos" />
+      <button type="button">Buscar</button>
+    </form>
+
+    <nav class="menu" aria-label="Menu principal">
+      <a routerLink="/home" routerLinkActive="active">Produtos</a>
+
+      @if (authService.isAuthenticated()) {
+        <a routerLink="/perfil" routerLinkActive="active">Perfil</a>
+        <button type="button" (click)="logout()">Sair</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active">Login</a>
+      }
+
+    </nav>
+  </div>
+</header>

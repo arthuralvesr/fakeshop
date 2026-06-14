@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+:host .card {
+  border-radius: 22px;
+}
+
+:host .form-control,
+:host .btn,
+:host .alert {
+  border-radius: 999px;
+}
+
+:host .alert {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+:host .form-control:focus {
+  border-color: #2f9e41;
+  box-shadow: 0 0 0 0.25rem rgba(47, 158, 65, 0.2);
+}

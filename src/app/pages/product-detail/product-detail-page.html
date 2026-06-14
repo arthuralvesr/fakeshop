@@ -1,0 +1,31 @@
+<section class="container py-4">
+  <a class="btn btn-link px-0 mb-3" routerLink="/home">voltar</a>
+
+  @if (isLoading) {
+    <div class="alert alert-info" aria-live="polite">Carregando produto...</div>
+  } @else if (errorMessage) {
+    <div class="alert alert-danger">{{ errorMessage }}</div>
+  } @else if (product) {
+    <article class="card shadow-sm">
+      <div class="row g-0">
+        <div class="col-md-5 p-4 product-photo">
+          <img [src]="product.image" [alt]="product.title" />
+        </div>
+
+        <div class="col-md-7">
+          <div class="card-body p-4">
+            <span class="badge text-bg-light border mb-3">{{ product.category | titlecase }}</span>
+            <h1 class="h3">{{ product.title }}</h1>
+            <p class="text-store mb-2">&#9733; {{ product.rating.rate }} <span class="text-muted">({{ product.rating.count }} avaliacoes)</span></p>
+            <p class="fs-3 fw-bold">{{ product.price | currency:'BRL':'symbol':'1.2-2' }}</p>
+            <p class="text-muted">{{ product.description }}</p>
+
+            <div class="d-grid d-sm-flex gap-2 mt-4">
+              <button type="button" class="btn btn-store">Comprar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  }
+</section>

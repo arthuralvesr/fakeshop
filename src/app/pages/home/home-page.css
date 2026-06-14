@@ -1,0 +1,16 @@
+.hero-strip {
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, #2f9e41 0%, #dff5e3 52%, #fff 100%);
+  border: 1px solid rgba(19, 25, 33, 0.12);
+}
+
+.hero-strip h1 {
+  color: #000000;
+}
+
+.placeholder-card {
+  height: 390px;
+  overflow: hidden;
+  border-radius: 18px;
+}

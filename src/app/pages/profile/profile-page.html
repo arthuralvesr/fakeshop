@@ -1,0 +1,53 @@
+<section class="container py-4">
+  <div class="d-flex justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h1 class="h3 mb-1">Perfil</h1>
+      <p class="text-muted mb-0">Dados do usuario.</p>
+    </div>
+    <button type="button" class="btn btn-outline-danger" (click)="logout()">Logout</button>
+  </div>
+
+  @if (isLoading) {
+    <div class="alert alert-info">Carregando perfil...</div>
+  } @else if (errorMessage) {
+    <div class="alert alert-danger">{{ errorMessage }}</div>
+  } @else if (user) {
+    <article class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h4">{{ user.name.firstname | titlecase }} {{ user.name.lastname | titlecase }}</h2>
+        <p class="text-muted">@{{ user.username }}</p>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <span class="text-muted small">E-mail</span>
+            <p class="fw-semibold mb-0">{{ user.email }}</p>
+          </div>
+          <div class="col-md-6">
+            <span class="text-muted small">Telefone</span>
+            <p class="fw-semibold mb-0">{{ user.phone }}</p>
+          </div>
+          <div class="col-md-6">
+            <span class="text-muted small">Cidade</span>
+            <p class="fw-semibold mb-0">{{ user.address.city | titlecase }}</p>
+          </div>
+          <div class="col-md-6">
+            <span class="text-muted small">Rua</span>
+            <p class="fw-semibold mb-0">{{ user.address.street | titlecase }}</p>
+          </div>
+          <div class="col-md-6">
+            <span class="text-muted small">Numero</span>
+            <p class="fw-semibold mb-0">{{ user.address.number }}</p>
+          </div>
+          <div class="col-md-6">
+            <span class="text-muted small">CEP</span>
+            <p class="fw-semibold mb-0">{{ user.address.zipcode }}</p>
+          </div>
+          <div class="col-12">
+            <span class="text-muted small">Endereco completo</span>
+            <p class="fw-semibold mb-0">{{ user.address.street | titlecase }}, {{ user.address.number }} - {{ user.address.city | titlecase }} - {{ user.address.zipcode }}</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  }
+</section>

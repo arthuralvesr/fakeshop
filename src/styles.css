@@ -1,0 +1,59 @@
+:root {
+  --store-green: #2f9e41;
+  --store-red: #cd191e;
+  --store-black: #000000;
+  font-family: Roboto, Arial, sans-serif;
+  color: var(--store-black);
+  background: #f3f4f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #e3e6e6;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+img {
+  display: block;
+}
+
+.btn-store {
+  --bs-btn-bg: var(--store-green);
+  --bs-btn-border-color: var(--store-green);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #267f35;
+  --bs-btn-hover-border-color: #267f35;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #206c2d;
+  --bs-btn-active-border-color: #206c2d;
+}
+
+.btn-outline-store {
+  --bs-btn-color: var(--store-green);
+  --bs-btn-border-color: var(--store-green);
+  --bs-btn-hover-bg: var(--store-green);
+  --bs-btn-hover-border-color: var(--store-green);
+  --bs-btn-hover-color: #fff;
+}
+
+.text-store {
+  color: var(--store-green) !important;
+}
+
+.text-detail-red {
+  color: var(--store-red) !important;
+}

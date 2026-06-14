@@ -1,0 +1,39 @@
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-5">
+      <form class="card shadow-sm" [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+        <div class="card-body p-4">
+          <h1 class="h3 mb-3">Login</h1>
+
+          <div class="alert alert-secondary small">
+            Teste: <strong>arthur</strong> / <strong>12345</strong>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="username">Username</label>
+            <input class="form-control" id="username" type="text" formControlName="username" placeholder="arthur" />
+            @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
+              <div class="form-text text-detail-red">Informe o username.</div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="password">Senha</label>
+            <input class="form-control" id="password" type="password" formControlName="password" placeholder="12345" />
+            @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+              <div class="form-text text-detail-red">Informe a senha.</div>
+            }
+          </div>
+
+          @if (errorMessage) {
+            <div class="alert alert-danger">{{ errorMessage }}</div>
+          }
+
+          <button class="btn btn-store w-100" type="submit" [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Entrando...' : 'Entrar' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
